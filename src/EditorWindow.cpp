@@ -23,10 +23,9 @@
 #include <QStringDecoder>
 #include <QTextDocument>
 
-namespace {
 constexpr int autoSaveIntervalMs = 5'000;
 
-QString normalizedPath(const QString &path) {
+static QString normalizedPath(const QString &path) {
   const QFileInfo file(path);
   const QString canonical = file.canonicalFilePath();
   if (!canonical.isEmpty()) {
@@ -39,7 +38,6 @@ QString normalizedPath(const QString &path) {
   }
   return QDir::cleanPath(file.absoluteFilePath());
 }
-} // namespace
 
 EditorWindow::EditorWindow() : editor_(this), saveWorker_(new SaveWorker) {
   setCentralWidget(&editor_);
